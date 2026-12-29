@@ -1,0 +1,258 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dork-labs/marketplace/main/plugins/flow/config/config.schema.json",
+  "tracker": "github",
+  "connection": {
+    "team": {
+      "key": null,
+      "id": null
+    },
+    "workspace": {
+      "slug": null
+    },
+    "transport": "cli",
+    "intake": []
+  },
+  "intake": {
+    "sources": []
+  },
+  "identity": {
+    "agent": "1047898",
+    "reviewer": null,
+    "marker": "\u2014 \ud83e\udd16 /flow"
+  },
+  "ownership": {
+    "claimAssignedToAgent": true,
+    "claimUnassigned": true,
+    "claimAssignedToHuman": false,
+    "claimAssignedToOthers": false,
+    "scope": [
+      "issues"
+    ]
+  },
+  "comments": {
+    "respondWhen": "addressed",
+    "ambiguousBias": "quiet"
+  },
+  "stages": {
+    "capture": {
+      "command": "/flow:capture",
+      "label": "stage/capture"
+    },
+    "triage": {
+      "command": "/flow:triage",
+      "label": "stage/triage"
+    },
+    "ideate": {
+      "command": "/flow:ideate",
+      "label": "stage/ideate"
+    },
+    "specify": {
+      "command": "/flow:specify",
+      "label": "stage/specify"
+    },
+    "decompose": {
+      "command": "/flow:decompose",
+      "label": "stage/decompose"
+    },
+    "execute": {
+      "command": "/flow:execute",
+      "label": "stage/execute",
+      "stateCategory": "started"
+    },
+    "verify": {
+      "command": "/flow:verify",
+      "label": "stage/verify",
+      "stateCategory": "started"
+    },
+    "review": {
+      "stateCategory": "started",
+      "humanGate": true
+    },
+    "done": {
+      "command": "/flow:done",
+      "label": "stage/done",
+      "stateCategory": "completed"
+    }
+  },
+  "autonomy": {
+    "default": "auto",
+    "concurrency": "sequential",
+    "wipCap": {
+      "global": 2,
+      "perProject": 1
+    },
+    "seat": "pulse"
+  },
+  "loops": {
+    "recovery": {
+      "enabled": false,
+      "priority": 10,
+      "intervalMs": 300000
+    },
+    "inbox": {
+      "enabled": false,
+      "priority": 20,
+      "intervalMs": 60000
+    },
+    "review": {
+      "enabled": false,
+      "priority": 25,
+      "intervalMs": 300000
+    },
+    "dispatch": {
+      "enabled": false,
+      "priority": 30,
+      "intervalMs": 300000
+    },
+    "triage": {
+      "enabled": false,
+      "priority": 40,
+      "intervalMs": 3600000
+    },
+    "hygiene": {
+      "enabled": false,
+      "priority": 50,
+      "intervalMs": 21600000
+    }
+  },
+  "ingestion": {
+    "producer": "poll",
+    "pollIntervalMs": 60000
+  },
+  "involvement": {
+    "comms": "infer-from-trigger",
+    "calibration": {
+      "proceedSilentlyWhen": [
+        "reversible",
+        "confident"
+      ],
+      "alwaysAsk": [
+        "irreversible-or-destructive",
+        "outward-facing",
+        "secrets-or-spend",
+        "scope-change"
+      ],
+      "stageBias": {
+        "intake": "ask",
+        "execution": "proceed-and-log"
+      },
+      "assumptionLog": {
+        "artifact": true,
+        "ticketComment": "pm-driven"
+      }
+    },
+    "nudge": {
+      "relay": false,
+      "telegram": false
+    }
+  },
+  "dispatch": {
+    "rank": [
+      "unblockers",
+      "priority",
+      "projectStatus",
+      "type",
+      "size",
+      "age"
+    ],
+    "sizeOrder": "small-first"
+  },
+  "gates": {
+    "planApproval": false,
+    "review": {
+      "mergeOnApproval": true,
+      "requireCiGreen": true,
+      "teardownWorktree": true,
+      "onConflict": "resolve-if-mechanical",
+      "ciRetries": 1,
+      "reapproveOnFunctionalChange": true,
+      "maxMergeAttempts": 3,
+      "noChecksPassAfterMinutes": 10
+    },
+    "circuitBreaker": {
+      "estimateMultiplier": 2,
+      "tokenBudget": 2000000
+    },
+    "projectCompletion": "advisory"
+  },
+  "review": {
+    "adversarial": true,
+    "adversarialOn": "deep-or-security",
+    "rubric": "REVIEW.md",
+    "reviewers": 1,
+    "designPaths": [],
+    "lightPaths": [],
+    "qaLabel": null
+  },
+  "land": {
+    "securityCheck": "pr-gates",
+    "securityWorkflow": ".github/workflows/pr-gates.yml"
+  },
+  "context": {
+    "perIssue": "fresh-session",
+    "perStage": "fresh-subagent",
+    "resume": "prefer",
+    "compactionTrigger": 0.65,
+    "stageBudgets": {
+      "specify": 40000,
+      "decompose": 40000,
+      "execute": 80000,
+      "verify": 40000,
+      "review": 30000
+    },
+    "externalize": [
+      "flow-state.json",
+      "execution.log.jsonl",
+      "flow-history.tsv"
+    ]
+  },
+  "models": {
+    "tiers": {
+      "implementation": "workhorse",
+      "review": "workhorse",
+      "analysis": "workhorse",
+      "mechanical": "fast"
+    },
+    "bindings": {}
+  },
+  "workspace": {
+    "isolation": "worktree",
+    "flow": "gtr",
+    "autoTeardown": true
+  },
+  "recovery": {
+    "maxRetries": 2,
+    "onExhausted": "block",
+    "staleAfter": "5m"
+  },
+  "decomposition": {
+    "mode": "hybrid",
+    "subIssueThreshold": "xl"
+  },
+  "evidence": {
+    "ui": "auto",
+    "temporal": "video",
+    "logic": "test-summary",
+    "attachTo": [
+      "pr",
+      "tracker"
+    ]
+  },
+  "drain": {
+    "parallel": 0,
+    "maxLoadPerCpu": 1.5,
+    "maxLivePerAccount": 2,
+    "maxReviewRounds": 5,
+    "warnMarginPct": 10,
+    "windDownGraceMinutes": 20,
+    "stallAfterMinutes": 60,
+    "refreshStaleUsage": true,
+    "pollSeconds": 60,
+    "armAutoMerge": false
+  },
+  "pr": {
+    "maxOpen": 8,
+    "staleDays": 3,
+    "maxBehind": 20
+  }
+}
